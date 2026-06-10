@@ -20,9 +20,20 @@ while True:
     else:
         print(f"Estudiante {nombre} no encontrado.")
  elif opc == 3:
-    pass
+    if len(estudiantes) == 0:
+       print("ERROR! La lista está vacia. No hay estudiantes para eliminar.")
+    else:
+       nombre = input("Ingrese el nombre del estudiante a eliminar: ").strip().title()
+       if nombre in estudiantes:
+          estudiantes.remove(nombre)
+          print(f"Estudiante {nombre} borrado de la lista")
  elif opc == 4:
-    pass
+    if len(estudiantes) == 0:
+       print("ERROE! La lista se encuentra vacia. Debe agregar estudiantes para solicitar esta opción")
+    else:
+       print("Lista de Estudiantes: ")
+       for k in estudiantes:
+          print(k)       
  else:
    print("Saliendo del programa...")
  break
