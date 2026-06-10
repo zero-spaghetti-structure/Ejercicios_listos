@@ -8,9 +8,11 @@ print("""1. Agregar estudiante
 5. Salir""")
 
 while True:
- opc = int(input("Ingrese una opción: "))
+ opc = input("Ingrese una opción: ")
  if opc == 1:
-    pass
+      nombre = input("Ingrese el nombre del estudiante: ")
+      estudiantes.append(nombre)
+      print(f"Estudiante {nombre} agregado.")
  elif opc == 2:
     pass
  elif opc == 3:
