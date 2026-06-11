@@ -38,7 +38,15 @@ while True:
     except ValueError:
      print("Entrada inválida. Por favor ingrese un número para la nota.")
  elif opc == 3:
-  pass
+  if len(estudiantes) == 0:
+   print("No hay estudiantes registrados")
+  else:
+   print("Estudiantes registrados:")
+   contador = 1
+   for nombre in estudiantes:
+    cantidad_notas = len(estudiantes[nombre])
+    print(f"{contador}. {nombre} - {cantidad_notas} nota(s)")
+    contador += 1
  elif opc == 4:
   pass
  elif opc == 5:
