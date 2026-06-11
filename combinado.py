@@ -14,7 +14,7 @@ while True:
  opc = int(input("Ingrese una opción(1-7): "))
 
  if opc == 1:
-  pass
+  nombre = input("Ingrese el nombre del estudiantes: ").strip()
  elif opc == 2:
   pass
  elif opc == 3:
@@ -24,4 +24,4 @@ while True:
  elif opc == 5:
   pass
 else:
-  print("SALIENDO DEL PROGRAMA. . .")
+ print("SALIENDO DEL PROGRAMA. . .")
