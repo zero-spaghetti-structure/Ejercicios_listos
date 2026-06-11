@@ -21,7 +21,22 @@ while True:
    estudiantes[nombre] = []
    print(f"Estudiante {nombre} agregado exitosamente.")
  elif opc == 2:
-  pass
+  if len(estudiantes) == 0:
+   print("No hay estudiantes registrados. Agregue un estudiante primero.")
+  else:
+   nombre = input("Ingrese el nombre del estudiante: ").strip()
+   if nombre not in estudiantes:
+    print(f"El estudiante {nombre} no existe. Agregue el estudiante primero.")
+   else:
+    try:
+     nota = float(input("Ingrese la nota a agregar: "))
+     if 0 <= nota <= 7.0:
+      estudiantes[nombre].append(nota)
+      print(f"Nota {nota} agregada al estudiante {nombre}.")
+     else:
+      print("La nota debe estar entre 0 y 7.0.")
+    except ValueError:
+     print("Entrada inválida. Por favor ingrese un número para la nota.")
  elif opc == 3:
   pass
  elif opc == 4:
