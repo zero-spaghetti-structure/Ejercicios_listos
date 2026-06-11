@@ -11,7 +11,7 @@ while True:
 5. Mostrar todos los promedios
 6. Salir""")
 
- opc = int(input("Ingrese una opción(1-7): "))
+ opc = int(input("Ingrese una opción(1-6): "))
 
  if opc == 1:
   nombre = input("Ingrese el nombre del estudiantes: ").strip()
@@ -62,6 +62,37 @@ while True:
      promedio_4 = sum(notas_4) / len(notas_4)
      print(f"El promedio del estudiante {nombre_4} es: {promedio_4:.2f}")
  elif opc == 5:
-  pass
-else:
- print("SALIENDO DEL PROGRAMA. . .")
+  if len(estudiantes) == 0:
+    print("No hay estudiantes registrados")
+  else:
+   print("Promedios de los estudiantes:")
+   for nombre in estudiantes:
+    notas_5 = estudiantes[nombre]
+
+    if len(notas_5) == 0:
+     print(f"{nombre} - No tiene notas registradas.")
+    else:
+     mejor_estudiante = ""
+     peor_estudiante = ""
+     mejor_promedio = -1
+     peor_promedio = 8
+     suma = 0
+     for nota in notas_5:
+      suma += nota
+      promedio_5 = suma / len(notas_5)
+     print(f"{nombre} - Promedio: {promedio_5:.2f}")
+     print(f"Notas: {notas_5}")
+
+     if promedio_5 > mejor_promedio:
+      mejor_promedio = promedio_5
+      mejor_estudiante = nombre
+
+     if promedio_5 < peor_promedio:
+      peor_promedio = promedio_5
+      peor_estudiante = nombre
+
+    print(f"Mejor estudiante: {mejor_estudiante} con promedio {mejor_promedio:.2f}")
+    print(f"Peor estudiante: {peor_estudiante} con promedio {peor_promedio:.2f}")
+ else:
+  print("SALIENDO DEL PROGRAMA. . .")
+  break
