@@ -48,7 +48,19 @@ while True:
     print(f"{contador}. {nombre} - {cantidad_notas} nota(s)")
     contador += 1
  elif opc == 4:
-  pass
+  if len(estudiantes) == 0:
+    print("No hay estudiantes registrados")
+  else:
+   nombre_4 = input("Ingres el nombre del estudiante a mostrar su promedio: ").strip()
+   if nombre_4 not in estudiantes:
+    print(f"El estudiante {nombre_4} no existe.")
+   else:
+    notas_4 = estudiantes[nombre_4]
+    if len(notas_4) == 0:
+     print(f"El estudiante {nombre_4} no tiene notas registradas.")
+    else:
+     promedio_4 = sum(notas_4) / len(notas_4)
+     print(f"El promedio del estudiante {nombre_4} es: {promedio_4:.2f}")
  elif opc == 5:
   pass
 else:
